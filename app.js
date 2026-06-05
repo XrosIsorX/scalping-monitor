@@ -88,6 +88,7 @@ function recordRatioHistory(rows) {
     const history = ratioHistory.get(row.symbol) || [];
     history.push({
       time: row.updatedAt,
+      price: row.lastPrice,
       ratio: row.flowRatio,
       buyFlow: row.buyFlow,
       sellFlow: row.sellFlow,
@@ -115,7 +116,7 @@ function renderRatioHistory(symbol) {
       const factor = Math.max(ratio, 1 / ratio);
       const height = Math.max(8, Math.min(100, ((factor - 1) / (maxFactor - 1)) * 100));
       const directionClass = ratio >= 1 ? "up" : "down";
-      const title = `${formatClockTime(point.time)} ratio ${point.ratio === null ? "-" : number(point.ratio, 3)}`;
+      const title = `${formatClockTime(point.time)} price ${number(point.price, 8)} ratio ${point.ratio === null ? "-" : number(point.ratio, 3)}`;
       return `
         <span class="history-slot ${directionClass}" title="${title}">
           <span class="history-bar" style="height: ${height}%"></span>
@@ -130,6 +131,7 @@ function renderRatioHistory(symbol) {
       (point) => `
         <tr>
           <td>${formatClockTime(point.time)}</td>
+          <td>${number(point.price, 8)}</td>
           <td class="${ratioClass(point.ratio)}">${point.ratio === null ? "-" : number(point.ratio, 3)}</td>
           <td class="up">${money(point.buyFlow, 0)}</td>
           <td class="down">${money(point.sellFlow, 0)}</td>
@@ -149,6 +151,7 @@ function renderRatioHistory(symbol) {
         <thead>
           <tr>
             <th>Time</th>
+            <th>Price</th>
             <th>Ratio</th>
             <th>Buy Flow</th>
             <th>Sell Flow</th>
