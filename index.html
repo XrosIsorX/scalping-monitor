@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scalping Monitor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <h1>Scalping Monitor</h1>
+          <p>Binance Spot flow, momentum, spread, and liquidity watchlist.</p>
+        </div>
+        <div class="status" id="connectionStatus">Idle</div>
+      </section>
+
+      <section class="controls" aria-label="Monitor controls">
+        <label class="symbol-input">
+          <span>Symbols</span>
+          <input
+            id="symbolsInput"
+            type="text"
+            value="ZECUSDT"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="BTCUSDT, ETHUSDT, SOLUSDT"
+          />
+        </label>
+        <label>
+          <span>Refresh</span>
+          <select id="refreshInput">
+            <option value="5000">5s</option>
+            <option value="10000">10s</option>
+            <option value="30000" selected>30s</option>
+            <option value="60000">60s</option>
+          </select>
+        </label>
+        <label>
+          <span>Trades</span>
+          <select id="tradeLimitInput">
+            <option value="100">100</option>
+            <option value="250">250</option>
+            <option value="500">500</option>
+            <option value="1000" selected>1000</option>
+          </select>
+        </label>
+        <button id="startButton" type="button">Start</button>
+        <button id="stopButton" type="button" disabled>Stop</button>
+      </section>
+
+      <section class="summary-grid" aria-label="Market summary">
+        <article>
+          <span>Symbols</span>
+          <strong id="symbolCount">0</strong>
+        </article>
+        <article>
+          <span>Buy Flow</span>
+          <strong id="totalBuyFlow">$0</strong>
+        </article>
+        <article>
+          <span>Sell Flow</span>
+          <strong id="totalSellFlow">$0</strong>
+        </article>
+        <article>
+          <span>Last Update</span>
+          <strong id="lastUpdate">-</strong>
+        </article>
+      </section>
+
+      <section class="table-wrap" aria-label="Watchlist">
+        <table>
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Last</th>
+              <th>1m</th>
+              <th>5m</th>
+              <th>24h</th>
+              <th>Quote Vol</th>
+              <th>Spread</th>
+              <th>Flow</th>
+              <th>Book</th>
+              <th>Signal</th>
+            </tr>
+          </thead>
+          <tbody id="watchlistBody">
+            <tr>
+              <td colspan="10" class="empty">Add symbols and press Start.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="details" id="detailsPanel" aria-label="Symbol details"></section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
